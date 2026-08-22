@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  causaltrace-backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: causaltrace-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+
+  causaltrace-frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: causaltrace-frontend
+    ports:
+      - "5175:80"
+    depends_on:
+      - causaltrace-backend
+    restart: unless-stopped
