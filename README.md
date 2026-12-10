@@ -117,6 +117,11 @@ Open `http://localhost:5175` in your browser.
 
 ---
 
+## 📝 Implementation notes and limitations
+
+- **Data is synthetic.** `backend/core/synthetic_stream.py` generates CNC / turbomachinery sensor readings from a known causal graph, which is what makes it possible to check that discovery and effect estimates recover the true structure.
+- All estimators (NOTEARS, double machine learning, counterfactual search, conformal intervals) are written from scratch in NumPy/SciPy/scikit-learn and covered by the PyTest suite below; they have not been validated on real plant data.
+
 ## 🧪 Automated PyTest Suite
 
 ```bash
